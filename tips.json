@@ -1,0 +1,142 @@
+[
+  {
+    "id": 1,
+    "title": "Motor Efficiency Optimization",
+    "text": "Regular maintenance of industrial motors can improve efficiency by 15-20%. Schedule monthly inspections and clean motor windings.",
+    "category": "maintenance",
+    "icon": "🔧"
+  },
+  {
+    "id": 2,
+    "title": "Process Optimization",
+    "text": "Optimize process parameters to reduce energy consumption by 10-15%. Use variable frequency drives for better control.",
+    "category": "optimization",
+    "icon": "⚙️"
+  },
+  {
+    "id": 3,
+    "title": "Thermal Management",
+    "text": "Proper insulation and cooling systems can save significant energy. Check for heat leaks and optimize cooling cycles.",
+    "category": "thermal",
+    "icon": "🌡️"
+  },
+  {
+    "id": 4,
+    "title": "Predictive Maintenance",
+    "text": "Use IoT sensors to predict maintenance needs and prevent failures. This can reduce downtime by 30% and save energy.",
+    "category": "technology",
+    "icon": "📡"
+  },
+  {
+    "id": 5,
+    "title": "Energy Monitoring",
+    "text": "Real-time monitoring helps identify energy waste patterns. Set up alerts for unusual consumption spikes.",
+    "category": "monitoring",
+    "icon": "📊"
+  },
+  {
+    "id": 6,
+    "title": "Smart Controls",
+    "text": "Implement smart control systems for automated energy optimization. Use machine learning for predictive control.",
+    "category": "automation",
+    "icon": "🤖"
+  },
+  {
+    "id": 7,
+    "title": "Load Balancing",
+    "text": "Distribute loads evenly across equipment to prevent overloading and improve overall efficiency by 12-18%.",
+    "category": "operations",
+    "icon": "⚖️"
+  },
+  {
+    "id": 8,
+    "title": "Compressed Air Systems",
+    "text": "Fix compressed-air leaks immediately. A single 1/4-inch leak can waste 2,000+ kWh annually.",
+    "category": "utilities",
+    "icon": "💨"
+  },
+  {
+    "id": 9,
+    "title": "Lighting Efficiency",
+    "text": "Replace old lighting with LED systems to reduce energy consumption by 60-80% while improving visibility.",
+    "category": "lighting",
+    "icon": "💡"
+  },
+  {
+    "id": 10,
+    "title": "Peak Demand Management",
+    "text": "Schedule heavy operations during off-peak hours to reduce demand charges and overall energy costs.",
+    "category": "scheduling",
+    "icon": "⏰"
+  },
+  {
+    "id": 11,
+    "title": "HVAC Optimization",
+    "text": "Regular HVAC maintenance and smart thermostats can reduce heating and cooling costs by 20-30%.",
+    "category": "hvac",
+    "icon": "🌬️"
+  },
+  {
+    "id": 12,
+    "title": "Power Factor Correction",
+    "text": "Install power factor correction capacitors to improve electrical efficiency and reduce utility penalties.",
+    "category": "electrical",
+    "icon": "⚡"
+  },
+  {
+    "id": 13,
+    "title": "Water Conservation",
+    "text": "Implement water recycling systems and fix leaks to reduce both water and energy consumption.",
+    "category": "utilities",
+    "icon": "💧"
+  },
+  {
+    "id": 14,
+    "title": "Renewable Energy",
+    "text": "Consider solar panels or wind turbines to offset grid electricity consumption and reduce costs.",
+    "category": "renewable",
+    "icon": "☀️"
+  },
+  {
+    "id": 15,
+    "title": "Equipment Scheduling",
+    "text": "Schedule equipment maintenance during low-demand periods to minimize production impact.",
+    "category": "scheduling",
+    "icon": "📅"
+  },
+  {
+    "id": 16,
+    "title": "Insulation Upgrades",
+    "text": "Improve building insulation to reduce heating and cooling loads by 15-25%.",
+    "category": "thermal",
+    "icon": "🏠"
+  },
+  {
+    "id": 17,
+    "title": "Variable Speed Drives",
+    "text": "Install VSDs on pumps and fans to match output to demand, saving 30-50% on energy costs.",
+    "category": "automation",
+    "icon": "🎛️"
+  },
+  {
+    "id": 18,
+    "title": "Energy Audits",
+    "text": "Conduct regular energy audits to identify waste and prioritize efficiency improvements.",
+    "category": "monitoring",
+    "icon": "🔍"
+  },
+  {
+    "id": 19,
+    "title": "Heat Recovery",
+    "text": "Capture waste heat from processes to preheat water or air, reducing energy requirements.",
+    "category": "thermal",
+    "icon": "♨️"
+  },
+  {
+    "id": 20,
+    "title": "Smart Metering",
+    "text": "Install smart meters to track real-time consumption and identify optimization opportunities.",
+    "category": "technology",
+    "icon": "📈"
+  }
+]

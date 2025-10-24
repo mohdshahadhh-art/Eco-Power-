@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoPower Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getDatabase, ref, push, onValue, get } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+    
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyDXkExzBNVXZdDLl8x3RjEKchNWV91W9Jk",
+      authDomain: "eco-tracks-17efa.firebaseapp.com",
+      databaseURL: "https://eco-tracks-17efa-default-rtdb.firebaseio.com",
+      projectId: "eco-tracks-17efa",
+      storageBucket: "eco-tracks-17efa.firebasestorage.app",
+      messagingSenderId: "517741044485",
+      appId: "1:517741044485:web:20eb9a87e823863d590d6c"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const database = getDatabase(app);
+    
+    // Make Firebase available globally
+    window.firebaseApp = app;
+    window.firebaseDatabase = database;
+    window.firebaseRef = ref;
+    window.firebasePush = push;
+    window.firebaseOnValue = onValue;
+    window.firebaseGet = get;
+  </script>
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-icon glow">
+            <svg class="logo-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Outer hexagon frame -->
+              <g class="hexagon-frame">
+                <path d="M40,5 L65,20 L65,50 L40,65 L15,50 L15,20 Z" fill="url(#logoGradient)" stroke="url(#logoBorder)" stroke-width="2"/>
+                <path d="M40,8 L62,20 L62,47 L40,59 L18,47 L18,20 Z" fill="none" stroke="var(--logo-primary)" stroke-width="1" opacity="0.3"/>
+              </g>
+              
+              <!-- Central energy core -->
+              <g class="energy-core" transform="translate(40, 40)">
+                <!-- Hexagonal core -->
+                <path d="M-8,-14 L8,-14 L16,0 L8,14 L-8,14 L-16,0 Z" fill="white" opacity="0.9"/>
+                
+                <!-- Energy particles -->
+                <circle cx="-20" cy="-8" r="2" fill="var(--logo-primary)" opacity="0.8">
+                  <animate attributeName="opacity" values="0.8;0.2;0.8" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="20" cy="8" r="2" fill="var(--logo-secondary)" opacity="0.8">
+                  <animate attributeName="opacity" values="0.2;0.8;0.2" dur="2s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="0" cy="-20" r="1.5" fill="var(--logo-accent)" opacity="0.7">
+                  <animate attributeName="opacity" values="0.7;0.1;0.7" dur="1.5s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="0" cy="20" r="1.5" fill="var(--logo-primary)" opacity="0.7">
+                  <animate attributeName="opacity" values="0.1;0.7;0.1" dur="1.5s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Energy connections -->
+                <line x1="-20" y1="-8" x2="-8" y2="-14" stroke="var(--logo-primary)" stroke-width="1" opacity="0.4">
+                  <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite"/>
+                </line>
+                <line x1="20" y1="8" x2="8" y2="14" stroke="var(--logo-secondary)" stroke-width="1" opacity="0.4">
+                  <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/>
+                </line>
+                <line x1="0" y1="-20" x2="0" y2="-14" stroke="var(--logo-accent)" stroke-width="1" opacity="0.3">
+                  <animate attributeName="opacity" values="0.3;0.7;0.3" dur="1.5s" repeatCount="indefinite"/>
+                </line>
+                <line x1="0" y1="20" x2="0" y2="14" stroke="var(--logo-primary)" stroke-width="1" opacity="0.3">
+                  <animate attributeName="opacity" values="0.7;0.3;0.7" dur="1.5s" repeatCount="indefinite"/>
+                </line>
+              </g>
+              
+              <!-- Futuristic rings -->
+              <g class="futuristic-rings">
+                <circle cx="40" cy="40" r="25" fill="none" stroke="var(--logo-primary)" stroke-width="1" opacity="0.2">
+                  <animateTransform attributeName="transform" type="rotate" values="0 40 40;360 40 40" dur="8s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="40" cy="40" r="30" fill="none" stroke="var(--logo-secondary)" stroke-width="0.8" opacity="0.15">
+                  <animateTransform attributeName="transform" type="rotate" values="360 40 40;0 40 40" dur="12s" repeatCount="indefinite"/>
+                </circle>
+                <circle cx="40" cy="40" r="35" fill="none" stroke="var(--logo-accent)" stroke-width="0.6" opacity="0.1">
+                  <animateTransform attributeName="transform" type="rotate" values="0 40 40;360 40 40" dur="16s" repeatCount="indefinite"/>
+                </circle>
+              </g>
+              
+              <!-- Corner tech elements -->
+              <g class="corner-tech">
+                <rect x="5" y="5" width="4" height="4" fill="var(--logo-primary)" opacity="0.6" transform="rotate(45 7 7)">
+                  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="3s" repeatCount="indefinite"/>
+                </rect>
+                <rect x="71" y="5" width="4" height="4" fill="var(--logo-secondary)" opacity="0.6" transform="rotate(45 73 7)">
+                  <animate attributeName="opacity" values="0.2;0.6;0.2" dur="3s" repeatCount="indefinite"/>
+                </rect>
+                <rect x="5" y="71" width="4" height="4" fill="var(--logo-accent)" opacity="0.6" transform="rotate(45 7 73)">
+                  <animate attributeName="opacity" values="0.6;0.2;0.6" dur="3s" repeatCount="indefinite"/>
+                </rect>
+                <rect x="71" y="71" width="4" height="4" fill="var(--logo-primary)" opacity="0.6" transform="rotate(45 73 73)">
+                  <animate attributeName="opacity" values="0.2;0.6;0.2" dur="3s" repeatCount="indefinite"/>
+                </rect>
+              </g>
+              
+              <!-- Gradient definitions -->
+              <defs>
+                <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:var(--logo-primary);stop-opacity:1" />
+                  <stop offset="50%" style="stop-color:var(--logo-secondary);stop-opacity:1" />
+                  <stop offset="100%" style="stop-color:var(--logo-accent);stop-opacity:1" />
+                </linearGradient>
+                <linearGradient id="logoBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:var(--logo-primary);stop-opacity:0.8" />
+                  <stop offset="100%" style="stop-color:var(--logo-secondary);stop-opacity:0.8" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>EcoPower</h1>
+            <p class="tagline">Smart Energy Monitor</p>
+          </div>
+        </div>
+        <button id="hamburger" class="hamburger hover-shadow" aria-label="Toggle sidebar">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active hover-shadow" data-target="dashboard" title="Dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-text">Dashboard</span>
+        </button>
+        <button class="nav-item hover-shadow" data-target="analytics" title="Analytics">
+          <span class="nav-icon">📈</span>
+          <span class="nav-text">Analytics</span>
+        </button>
+        <button class="nav-item hover-shadow" data-target="tips" title="Energy Tips">
+          <span class="nav-icon">💡</span>
+          <span class="nav-text">Tips</span>
+        </button>
+        <button class="nav-item hover-shadow" data-target="settings" title="Settings">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-text">Settings</span>
+        </button>
+        <button class="nav-item hover-shadow" id="profileOpenBtn" data-target="profile" title="Profile">
+          <span class="nav-icon">👤</span>
+          <span class="nav-text">Profile</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <small>© 2025 EcoPower</small>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main">
+      <header class="header glass-panel" id="header">
+        <div class="header-left">
+          <div class="header-title">
+            <h2>EcoPower Dashboard</h2>
+            <p class="subtitle">Real-time energy monitoring & analytics</p>
+          </div>
+          <div class="datetime-display" id="datetimeDisplay">
+            <span class="date" id="currentDate"></span>
+            <span class="time" id="currentTime"></span>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="theme-toggle hover-shadow glow" aria-label="Toggle theme">
+            <span class="theme-icon">🌙</span>
+          </button>
+          <div id="badgeContainer" class="badge-container">
+            <!-- Current badge will be displayed here -->
+          </div>
+          <div class="profile-mini hover-shadow" id="profileMini">
+            <img id="profileAvatar" src="" alt="Profile" />
+            <span id="profileNameMini">Guest</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ALERTS BANNER -->
+        <div id="alertsBanner" class="alerts-banner">
+          <!-- Alert cards will be injected here by JS -->
+        </div>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="panel active-panel">
+          <div class="insights-row">
+            <div class="insight-card glass-panel hover-shadow glow" id="cardTotal">
+              <div class="insight-icon glow">⚡</div>
+              <div class="insight-content">
+                <h4>Total Consumption</h4>
+                <div class="insight-value" id="totalConsumption">0.00</div>
+                <div class="insight-unit" id="unitLabel">kWh</div>
+              </div>
+            </div>
+
+            <div class="insight-card glass-panel hover-shadow glow" id="cardSaved">
+              <div class="insight-icon glow">🌱</div>
+              <div class="insight-content">
+                <h4>Energy Saved</h4>
+                <div class="insight-value" id="energySaved">0</div>
+                <div class="insight-unit">%</div>
+              </div>
+            </div>
+
+            <div class="insight-card glass-panel hover-shadow glow" id="cardScore">
+              <div class="insight-icon glow">🔋</div>
+              <div class="insight-content">
+                <h4>Efficiency Score</h4>
+                <div class="insight-value" id="efficiencyScore">0</div>
+                <div class="insight-unit">/10</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- GOALS CARD -->
+          <div id="goalsContainer" class="goals-container glass-panel hover-shadow">
+            <div class="goals-header">
+              <h3>🎯 Energy Goals</h3>
+              <button class="small-btn hover-shadow glow" id="saveGoalsBtn">Save Goals</button>
+            </div>
+            
+            <div class="goals-inputs">
+              <div class="goal-input-group">
+                <label for="weeklyGoalInput">Weekly Goal (kWh)</label>
+                <input type="number" id="weeklyGoalInput" min="0" step="0.1" placeholder="Enter weekly target">
+              </div>
+              <div class="goal-input-group">
+                <label for="monthlyGoalInput">Monthly Goal (kWh)</label>
+                <input type="number" id="monthlyGoalInput" min="0" step="0.1" placeholder="Enter monthly target">
+              </div>
+            </div>
+
+            <div class="progress-section">
+              <!-- Weekly Progress -->
+              <div class="progress-item">
+                <div class="progress-info">
+                  <span class="progress-label">Weekly Progress</span>
+                  <span class="progress-value" id="weeklyProgressValue">0%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="weeklyProgressBar"></div>
+                </div>
+                <div class="progress-details">
+                  <span id="weeklyCurrentUsage">0 kWh</span>
+                  <span id="weeklyGoalTarget">0 kWh</span>
+                </div>
+              </div>
+
+              <!-- Monthly Progress -->
+              <div class="progress-item">
+                <div class="progress-info">
+                  <span class="progress-label">Monthly Progress</span>
+                  <span class="progress-value" id="monthlyProgressValue">0%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="monthlyProgressBar"></div>
+                </div>
+                <div class="progress-details">
+                  <span id="monthlyCurrentUsage">0 kWh</span>
+                  <span id="monthlyGoalTarget">0 kWh</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="panel-card glass-panel hover-shadow">
+              <div class="panel-header">
+                <h3>⚡ Real-Time Flow Rate</h3>
+                <div class="live-badge glow"><span class="live-dot"></span> Live</div>
+              </div>
+              <div class="chart-container">
+                <canvas id="liveChart"></canvas>
+              </div>
+
+              <div id="suggestions" class="suggestions-container">
+                <!-- suggestion items injected by JS -->
+              </div>
+            </div>
+
+            <div class="panel-card glass-panel hover-shadow">
+              <div class="panel-header">
+                <h3>📊 Process Distribution</h3>
+                <div class="controls">
+                  <label class="switch">
+                    <input id="toggleDeviceDistribution" type="checkbox" checked />
+                    <span class="slider small"></span>
+                  </label>
+                  <small>Show</small>
+                </div>
+              </div>
+              <div class="chart-container doughnut-wrap" id="doughWrap">
+                <canvas id="doughnutChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- DEVICE BREAKDOWN -->
+          <div id="devicesContainer" class="devices-container glass-panel hover-shadow">
+            <div class="devices-header">
+              <h3>🔌 Device Breakdown</h3>
+              <div class="devices-controls">
+                <label class="switch">
+                  <input id="top5Toggle" type="checkbox" />
+                  <span class="slider small"></span>
+                </label>
+                <small>Top 5 Only</small>
+              </div>
+            </div>
+            
+            <!-- Device Chart -->
+            <div class="chart-container" style="height: 300px; margin-bottom: 20px;">
+              <canvas id="devicesChart"></canvas>
+            </div>
+            
+            <!-- Device Table -->
+            <div class="devices-table-container">
+              <table class="devices-table" id="devicesTable">
+                <thead>
+                  <tr>
+                    <th>Device</th>
+                    <th>Energy (kWh)</th>
+                    <th>Usage %</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="devicesTableBody">
+                  <!-- Device rows will be injected here by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- AI INSIGHTS -->
+          <div id="aiInsightsCard" class="ai-insights-card glass-panel hover-shadow collapsed">
+            <div class="ai-insights-header">
+              <h3>🤖 AI Insights</h3>
+              <div class="ai-controls">
+                <button class="small-btn hover-shadow glow" id="genInsightBtn">Generate Insight</button>
+                <button class="ai-toggle-btn hover-shadow" id="aiToggleBtn">
+                  <span class="ai-toggle-icon">▼</span>
+                </button>
+              </div>
+            </div>
+            <div class="ai-insights-content" id="aiInsightsContent">
+              <div class="ai-loading" id="aiLoading">
+                <div class="ai-spinner"></div>
+                <span>Analyzing energy patterns...</span>
+              </div>
+              <div class="ai-text" id="aiText">
+                <!-- AI insights text will be injected here by JS -->
+              </div>
+              <div class="ai-insight-report" id="aiInsightReport">
+                <textarea id="insightTextArea" placeholder="Click 'Generate Insight' to analyze your energy usage patterns..." readonly></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section id="analytics" class="panel">
+          <div class="panel-card glass-panel hover-shadow">
+            <div class="panel-header">
+              <h3>📊 Daily / Weekly / Monthly</h3>
+              <div class="analytics-controls">
+                <button class="small-btn active-time hover-shadow" data-range="daily">Daily</button>
+                <button class="small-btn hover-shadow" data-range="weekly">Weekly</button>
+                <button class="small-btn hover-shadow" data-range="monthly">Monthly</button>
+                <button class="small-btn hover-shadow" data-range="yearly">Yearly</button>
+                <button class="small-btn hover-shadow glow" id="downloadReportBtn">📥 Download PDF</button>
+                <button class="small-btn hover-shadow" id="shareReportBtn">📤 Share Report</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="barChart"></canvas>
+            </div>
+          </div>
+
+          <!-- HISTORICAL TRENDS SECTION -->
+          <div class="panel-card glass-panel hover-shadow">
+            <div class="panel-header">
+              <h3>📈 Historical Trends</h3>
+              <div class="analytics-controls">
+                <button class="small-btn active-time hover-shadow" id="btnRangeToday">Today</button>
+                <button class="small-btn hover-shadow" id="btnRangeWeek">This Week</button>
+                <button class="small-btn hover-shadow" id="btnRangeMonth">This Month</button>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="analyticsChart"></canvas>
+            </div>
+          </div>
+        </section>
+
+        <!-- TIPS -->
+        <section id="tips" class="panel">
+          <div class="panel-card glass-panel hover-shadow">
+            <div class="panel-header">
+              <h3>💡 Energy Saving Tips</h3>
+            </div>
+            <div class="tips-grid" id="tipsGrid">
+              <!-- tip cards filled by JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile" class="panel">
+          <div class="profile-container">
+            <!-- Profile Header -->
+            <div class="profile-header glass-panel hover-shadow">
+              <div class="profile-avatar-section">
+                <div class="profile-avatar-large" id="profileAvatarLarge">
+                  <img id="profileAvatarImg" src="" alt="Profile Avatar" />
+                  <div class="status-indicator active"></div>
+                </div>
+                <div class="profile-info">
+                  <h2 id="profileNameDisplay">John Doe</h2>
+                  <p id="profileEmailDisplay"></p>
+                  <div class="status-badge active">
+                    <span class="status-dot"></span>
+                    Active
+                  </div>
+                </div>
+              </div>
+              <div class="profile-actions">
+                <button id="editProfileBtn" class="btn primary hover-shadow glow">
+                  <span class="btn-icon">✏️</span>
+                  Edit Profile
+                </button>
+                <div class="upload-profile-section">
+                  <input type="file" id="profilePictureInput" accept="image/*" style="display: none;">
+                  <button id="uploadProfileBtn" class="btn secondary hover-shadow glow">
+                    <span class="btn-icon">📷</span>
+                    Upload Photo
+                  </button>
+                  <div id="uploadStatus" class="upload-status" style="display: none;">
+                    <div class="upload-spinner"></div>
+                    <span>Uploading...</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Statistics -->
+            <div class="profile-stats">
+              <div class="stat-card glass-panel hover-shadow">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-content">
+                  <h3>Energy Goals Set</h3>
+                  <div class="stat-value" id="energyGoalsCount">3</div>
+                  <div class="stat-label">Active Goals</div>
+                </div>
+              </div>
+
+              <div class="stat-card glass-panel hover-shadow">
+                <div class="stat-icon">🏆</div>
+                <div class="stat-content">
+                  <h3>Achievements</h3>
+                  <div class="stat-value" id="achievementsCount">12</div>
+                  <div class="stat-label">Badges Earned</div>
+                </div>
+              </div>
+
+              <div class="stat-card glass-panel hover-shadow">
+                <div class="stat-icon">🕒</div>
+                <div class="stat-content">
+                  <h3>Last Login</h3>
+                  <div class="stat-value" id="lastLoginTime">2h ago</div>
+                  <div class="stat-label">Active Session</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Profile Edit Form (hidden by default) -->
+            <div id="profileEditForm" class="profile-edit-form glass-panel hover-shadow" style="display: none;">
+              <div class="edit-form-header">
+                <h3>Edit Profile</h3>
+                <button id="closeEditForm" class="close-btn">×</button>
+              </div>
+              
+              <div class="edit-form-content">
+                <div class="form-row">
+                  <label for="editName">Name</label>
+                  <input id="editName" type="text" placeholder="Your name" />
+                </div>
+                
+                <div class="form-row">
+                  <label for="editRole">Role</label>
+                  <input id="editRole" type="text" placeholder="Your role" />
+                </div>
+                
+                <div class="form-row">
+                  <label for="editAvatarUrl">Avatar URL</label>
+                  <input id="editAvatarUrl" type="url" placeholder="https://..." />
+                </div>
+                
+                <div class="avatar-preview">
+                  <label>Preview</label>
+                  <div class="avatar-preview-container">
+                    <img id="avatarPreview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Avatar Preview" />
+                  </div>
+                </div>
+              </div>
+              
+              <div class="form-actions">
+                <button id="saveProfile" class="btn primary hover-shadow glow">Save</button>
+                <button id="cancelEdit" class="btn hover-shadow">Cancel</button>
+              </div>
+            </div>
+
+            <!-- Profile Activity -->
+            <div class="profile-activity glass-panel hover-shadow">
+              <div class="activity-header">
+                <h3>Recent Activity</h3>
+                <span class="activity-count">5 activities</span>
+              </div>
+              <div class="activity-list" id="activityList">
+                <div class="activity-item">
+                  <div class="activity-icon">⚡</div>
+                  <div class="activity-content">
+                    <div class="activity-title">Energy Goal Achieved</div>
+                    <div class="activity-time">2 hours ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon">🔧</div>
+                  <div class="activity-content">
+                    <div class="activity-title">Maintenance Scheduled</div>
+                    <div class="activity-time">1 day ago</div>
+                  </div>
+                </div>
+                <div class="activity-item">
+                  <div class="activity-icon">📊</div>
+                  <div class="activity-content">
+                    <div class="activity-title">Monthly Report Generated</div>
+                    <div class="activity-time">3 days ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="settings" class="panel">
+          <div class="panel-card settings-card glass-panel hover-shadow">
+            <div class="panel-header">
+              <h3>⚙️ Settings</h3>
+              <p class="settings-description">Customize your dashboard experience and energy monitoring preferences</p>
+            </div>
+
+            <div class="settings-grid">
+              <div class="setting-item glass-panel hover-shadow">
+                <div class="setting-info">
+                  <label>Display Theme</label>
+                  <p class="setting-description">Choose between light and dark mode for better viewing comfort</p>
+                </div>
+                <select id="settingsTheme">
+                  <option value="light">Light Mode</option>
+                  <option value="dark">Dark Mode</option>
+                </select>
+              </div>
+
+              <div class="setting-item glass-panel hover-shadow">
+                <div class="setting-info">
+                  <label>Energy Units</label>
+                  <p class="setting-description">Select your preferred energy measurement unit (kWh = kilowatt-hours, Wh = watt-hours)</p>
+                </div>
+                <select id="settingsUnits">
+                  <option value="kwh">kWh (Kilowatt-hours)</option>
+                  <option value="wh">Wh (Watt-hours)</option>
+                </select>
+              </div>
+
+              <div class="setting-item glass-panel hover-shadow">
+                <div class="setting-info">
+                  <label>Animation Speed</label>
+                  <p class="setting-description">Control how fast charts and transitions animate</p>
+                </div>
+                <select id="settingsAnimation">
+                  <option value="smooth">Smooth (Recommended)</option>
+                  <option value="fast">Fast</option>
+                </select>
+              </div>
+
+
+              <!-- Alert Thresholds Section -->
+              <div class="setting-item glass-panel hover-shadow">
+                <div class="setting-info">
+                  <label>Alert Thresholds</label>
+                  <p class="setting-description">Set thresholds for temperature, pressure, and flow rate alerts</p>
+                </div>
+                <div class="thresholds-container">
+                  <div class="threshold-input-group">
+                    <label for="tempThreshold">Temperature (°C)</label>
+                    <input type="number" id="tempThreshold" min="0" max="200" step="0.1" placeholder="70">
+                  </div>
+                  <div class="threshold-input-group">
+                    <label for="pressureThreshold">Pressure (bar)</label>
+                    <input type="number" id="pressureThreshold" min="0" max="100" step="0.1" placeholder="30">
+                  </div>
+                  <div class="threshold-input-group">
+                    <label for="flowThreshold">Flow Rate (L/min)</label>
+                    <input type="number" id="flowThreshold" min="0" max="500" step="1" placeholder="180">
+                  </div>
+                  <button id="saveThresholdsBtn" class="small-btn hover-shadow glow">Save Thresholds</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+      </main>
+
+      <footer class="footer">© 2025 — Team Nexus</footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
